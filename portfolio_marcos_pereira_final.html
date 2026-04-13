@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marcos Pereira | Gestão Operacional & Facilities</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1e3a5f;
+            --secondary: #2c5282;
+            --accent: #d69e2e;
+            --light: #f7fafc;
+            --dark: #2d3748;
+            --text: #4a5568;
+            --border: #e2e8f0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background: var(--light);
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.1;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .tagline {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 1.5rem;
+            font-weight: 300;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        .contact-item svg {
+            width: 18px;
+            height: 18px;
+            fill: currentColor;
+        }
+
+        /* Navigation */
+        nav {
+            background: white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            padding: 1rem;
+            gap: 2rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            transition: color 0.3s;
+            font-size: 0.95rem;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        /* Sections */
+        section {
+            padding: 3rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        section:last-child {
+            border-bottom: none;
+        }
+
+        h2 {
+            color: var(--primary);
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        h2::after {
+            content: '';
+            flex: 1;
+            height: 2px;
+            background: linear-gradient(to right, var(--accent), transparent);
+            margin-left: 1rem;
+        }
+
+        h3 {
+            color: var(--secondary);
+            font-size: 1.3rem;
+            margin: 1.5rem 0 0.75rem 0;
+        }
+
+        /* Cards */
+        .card {
+            background: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            border-left: 4px solid var(--accent);
+        }
+
+        .card h4 {
+            color: var(--primary);
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .meta {
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            border-top: 3px solid var(--accent);
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: block;
+        }
+
+        .stat-label {
+            color: var(--text);
+            font-size: 0.9rem;
+            margin-top: 0.25rem;
+        }
+
+        /* Skills */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+
+        .skill-category h4 {
+            color: var(--secondary);
+            margin-bottom: 0.75rem;
+            font-size: 1.1rem;
+        }
+
+        .skill-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .skill-tag {
+            background: var(--light);
+            border: 1px solid var(--border);
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: var(--dark);
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--border);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 2rem;
+            padding-left: 1.5rem;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -2rem;
+            top: 0.5rem;
+            width: 12px;
+            height: 12px;
+            background: var(--accent);
+            border-radius: 50%;
+            border: 3px solid white;
+            box-shadow: 0 0 0 2px var(--accent);
+        }
+
+        .timeline-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .company {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 1.1rem;
+        }
+
+        .period {
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .role {
+            color: var(--secondary);
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+
+        /* Case Study */
+        .case-grid {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .case-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .case-header {
+            background: var(--primary);
+            color: white;
+            padding: 1.25rem;
+        }
+
+        .case-header h4 {
+            font-size: 1.2rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .case-body {
+            padding: 1.5rem;
+        }
+
+        .case-section {
+            margin-bottom: 1rem;
+        }
+
+        .case-section strong {
+            color: var(--primary);
+            display: block;
+            margin-bottom: 0.25rem;
+        }
+
+        .results {
+            background: #f0fff4;
+            border-left: 4px solid #48bb78;
+            padding: 1rem;
+            margin-top: 1rem;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .results strong {
+            color: #22543d;
+        }
+
+        /* Methodology */
+        .methodology-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .step {
+            background: white;
+            padding: 1.25rem;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            position: relative;
+        }
+
+        .step-number {
+            width: 40px;
+            height: 40px;
+            background: var(--accent);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            margin: 0 auto 0.75rem;
+            font-size: 1.1rem;
+        }
+
+        .step h4 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            font-size: 1rem;
+        }
+
+        .step p {
+            font-size: 0.9rem;
+            color: var(--text);
+        }
+
+        /* Differentiators */
+        .diff-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .diff-item {
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+        }
+
+        .diff-icon {
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .diff-content h4 {
+            color: var(--primary);
+            margin-bottom: 0.25rem;
+        }
+
+        .diff-content p {
+            font-size: 0.95rem;
+        }
+
+        /* CTA */
+        .cta-section {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            text-align: center;
+            padding: 3rem 0;
+        }
+
+        .cta-section h2 {
+            color: white;
+            justify-content: center;
+        }
+
+        .cta-section h2::after {
+            display: none;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: var(--accent);
+            color: var(--dark);
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            margin-top: 1.5rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            .tagline {
+                font-size: 1rem;
+            }
+
+            nav ul {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+            }
+
+            .timeline {
+                padding-left: 1.5rem;
+            }
+
+            .timeline-item::before {
+                left: -1.5rem;
+            }
+        }
+
+        /* Print styles */
+        @media print {
+            nav, .cta-section {
+                display: none;
+            }
+
+            section {
+                page-break-inside: avoid;
+            }
+
+            body {
+                font-size: 12pt;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Marcos Pereira da Cruz</h1>
+            <p class="tagline">Gestão Operacional • Facilities • Liderança de Alta Performance</p>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                    São Paulo, SP (Freguesia do Ó)
+                </div>
+                <div class="contact-item">
+                    <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+                    (11) 95234-1021
+                </div>
+                <div class="contact-item">
+                    <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                    marcospcruz2805@gmail.com
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#sobre">Sobre</a></li>
+            <li><a href="#experiencia">Experiência</a></li>
+            <li><a href="#cases">Cases</a></li>
+            <li><a href="#competencias">Competências</a></li>
+            <li><a href="#metodologia">Metodologia</a></li>
+            <li><a href="#contato">Contato</a></li>
+        </ul>
+    </nav>
+
+    <section id="sobre" class="container">
+        <h2>Visão Executiva</h2>
+        <div class="card">
+            <p style="font-size: 1.1rem; line-height: 1.8; font-style: italic; color: var(--dark);">
+                "Gestor Operacional com 25+ anos de experiência em liderança de equipes multidisciplinares em empresas de Facilities e Serviços Terceirizados. Especialista em gestão de contratos, relacionamento com clientes corporativos, otimização de processos e indicadores de performance (KPIs/SLA/CLT). Histórico comprovado de redução de custos operacionais e melhoria de satisfação do cliente. Atuação em gestão regional com foco em resultados financeiros e excelência operacional."
+            </p>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <span class="stat-number">25+</span>
+                <div class="stat-label">Anos de Experiência</div>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number">9+</span>
+                <div class="stat-label">Anos em Liderança</div>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number">SP</span>
+                <div class="stat-label">Gestão Regional + Outros Estados</div>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number">6+</span>
+                <div class="stat-label">Áreas Multidisciplinares</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="cases" class="container" style="background: white; margin: 0; padding: 3rem 2rem;">
+        <h2>Cases de Sucesso</h2>
+        <div class="case-grid">
+            <div class="case-card">
+                <div class="case-header">
+                    <h4>🎯 Gestão Regional em Escala</h4>
+                    <p>Grupo Altum Brasil - 5 Estrelas Special Service | 2022-2025</p>
+                </div>
+                <div class="case-body">
+                    <div class="case-section">
+                        <strong>Desafio:</strong> Comandar operações de facilities no estado de São Paulo com disponibilidade para viagens em outros estados, gerenciando múltiplos clientes corporativos e equipes dispersas.
+                    </div>
+                    <div class="case-section">
+                        <strong>Ações:</strong> Implementação de sistema de visitas técnicas periódicas, protocolo de relacionamento com C-level e poder de decisão, planilhas de resultados e controles de frequência, gestão de departamento operacional com foco em retorno financeiro.
+                    </div>
+                    <div class="results">
+                        <strong>Resultados:</strong> Retenção total da carteira em período de transição, padronização de processos operacionais, desenvolvimento de pipeline de lideranças internas, elaboração de relatórios gerenciais completos (KPIs/SLA/CLT) e eliminação de conflitos via comunicação proativa.
+                    </div>
+                </div>
+            </div>
+
+            <div class="case-card">
+                <div class="case-header">
+                    <h4>💼 Gestão Empresarial e P&L</h4>
+                    <p>EuroServ Serviços Terceirizados LTDA | 2017-2022</p>
+                </div>
+                <div class="case-body">
+                    <div class="case-section">
+                        <strong>Desafio:</strong> Gestão operacional integral da empresa de facilities garantindo sustentabilidade financeira em mercado competitivo e altamente regulamentado.
+                    </div>
+                    <div class="case-section">
+                        <strong>Ações:</strong> Gestão direta de P&L, negociação estratégica com fornecedores, implementação de controles financeiros rigorosos, representação institucional sindical e desenvolvimento de estratégia comercial.
+                    </div>
+                    <div class="results">
+                        <strong>Resultados:</strong> Empresa sustentável por 5 anos, base sólida de clientes recorrentes, zero litígios trabalhistas de grande monta e reputação positiva no mercado.
+                    </div>
+                </div>
+            </div>
+
+            <div class="case-card">
+                <div class="case-header">
+                    <h4>🏗️ Coordenação Técnica Especializada</h4>
+                    <p>Vikings Sistemas de Serviços LTDA | 2016-2017</p>
+                </div>
+                <div class="case-body">
+                    <div class="case-section">
+                        <strong>Desafio:</strong> Gerenciar serviços técnicos complexos (higienização de fachadas, pós-obra) com alta criticidade e prazos apertados.
+                    </div>
+                    <div class="case-section">
+                        <strong>Ações:</strong> Planejamento detalhado com análise de risco, gestão de cronogramas críticos, fiscalização técnica de NRs, alocação inteligente de recursos e checklists técnicos específicos.
+                    </div>
+                    <div class="results">
+                        <strong>Resultados:</strong> 100% de entregas dentro do prazo, zero acidentes em operações de risco, satisfação do cliente em serviços de alta visibilidade.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="experiencia" class="container">
+        <h2>Experiência Profissional</h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-header">
+                    <span class="company">Grupo Altum Brasil - 5 Estrelas Special Service NN LTDA</span>
+                    <span class="period">Set/2022 – Mar/2025</span>
+                </div>
+                <div class="role">Gerente Regional Operacional</div>
+                <ul style="margin-left: 1.5rem; color: var(--text);">
+                    <li>Comando regional do estado de São Paulo com <strong>disponibilidade para viagens em outros estados</strong></li>
+                    <li>Representatividade junto a clientes, colaboradores, fornecedores, autoridades e comunidades</li>
+                    <li>Atividade voltada para encantamento do cliente com contato direto ao poder de decisão</li>
+                    <li>Gerenciamento do departamento operacional com visão no resultado e retorno financeiro</li>
+                    <li>Controle, inspeção e fiscalização das atividades dos gestores</li>
+                    <li>Elaboração de relatórios gerenciais, planilhas de resultados, plano de trabalho e frequências</li>
+                </ul>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-header">
+                    <span class="company">EuroServ Serviços Terceirizados LTDA</span>
+                    <span class="period">Set/2017 – Set/2022</span>
+                </div>
+                <div class="role">Diretor Operacional</div>
+                <ul style="margin-left: 1.5rem; color: var(--text);">
+                    <li>Gestão estratégica e operacional integral da empresa de facilities</li>
+                    <li>Responsabilidade direta por P&L, controle de custos e otimização de margens</li>
+                    <li>Negociação com clientes, fornecedores e parceiros estratégicos</li>
+                    <li>Implementação de sistemas de gestão da qualidade</li>
+                    <li>Representação institucional junto a órgãos reguladores e sindicatos</li>
+                </ul>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-header">
+                    <span class="company">Vikings Sistemas de Serviços LTDA</span>
+                    <span class="period">Jan/2016 – Set/2017</span>
+                </div>
+                <div class="role">Coordenador Operacional</div>
+                <ul style="margin-left: 1.5rem; color: var(--text);">
+                    <li>Coordenação de operações: limpeza, conservação, jardinagem, segurança patrimonial</li>
+                    <li>Planejamento e execução de serviços pós-obra e <strong>higienização de fachadas</strong></li>
+                    <li>Gestão de cronogramas, alocação de equipes e controle de produtividade</li>
+                    <li>Elaboração de projetos técnicos para novas operações</li>
+                </ul>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-header">
+                    <span class="company">Gocil Serviços Gerais LTDA</span>
+                    <span class="period">Mai/2013 – Jan/2016</span>
+                </div>
+                <div class="role">Analista de Serviços PL</div>
+                <ul style="margin-left: 1.5rem; color: var(--text);">
+                    <li>Análise e fiscalização de procedimentos operacionais</li>
+                    <li>Suporte técnico em contratos de limpeza, jardinagem, segurança e portaria</li>
+                    <li>Desenvolvimento de procedimentos operacionais padronizados (POPs)</li>
+                    <li>Controle de qualidade e inspeção de serviços em campo</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="competencias" class="container" style="background: white; margin: 0; padding: 3rem 2rem;">
+        <h2>Competências, Formação & Certificações</h2>
+
+        <div class="skills-grid">
+            <div class="skill-category">
+                <h4>🎯 Gestão e Liderança</h4>
+                <div class="skill-list">
+                    <span class="skill-tag">Gestão de Equipes</span>
+                    <span class="skill-tag">Planejamento Estratégico</span>
+                    <span class="skill-tag">KPIs e Indicadores</span>
+                    <span class="skill-tag">SLA e Metas</span>
+                    <span class="skill-tag">Relacionamento com Clientes</span>
+                    <span class="skill-tag">Negociação</span>
+                    <span class="skill-tag">Treinamento e Desenvolvimento</span>
+                </div>
+            </div>
+
+            <div class="skill-category">
+                <h4>🏢 Operacional</h4>
+                <div class="skill-list">
+                    <span class="skill-tag">Facilities Management</span>
+                    <span class="skill-tag">Limpeza e Conservação</span>
+                    <span class="skill-tag">Segurança Patrimonial</span>
+                    <span class="skill-tag">Portaria e Recepção</span>
+                    <span class="skill-tag">Jardinagem</span>
+                    <span class="skill-tag">CFTV e Monitoramento</span>
+                    <span class="skill-tag">Higienização de Fachadas</span>
+                </div>
+            </div>
+
+            <div class="skill-category">
+                <h4>🛡️ Certificações Técnicas</h4>
+                <div class="skill-list">
+                    <span class="skill-tag">Supervisor Operacional (Sesvesp)</span>
+                    <span class="skill-tag">Supervisor de Segurança (Ideal)</span>
+                    <span class="skill-tag">Vigilante (Escorpoin)</span>
+                    <span class="skill-tag">Armeiro (Inforvigil)</span>
+                    <span class="skill-tag">Tratamento de Pisos (Johnson)</span>
+                </div>
+            </div>
+
+            <div class="skill-category">
+                <h4>💻 Ferramentas</h4>
+                <div class="skill-list">
+                    <span class="skill-tag">Microsoft Excel</span>
+                    <span class="skill-tag">Microsoft Word</span>
+                    <span class="skill-tag">Relatórios Gerenciais</span>
+                    <span class="skill-tag">Planilhas de Resultados</span>
+                    <span class="skill-tag">Gestão de Frequência</span>
+                    <span class="skill-tag">Controle CLT</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" style="margin-top: 2rem; border-left-color: var(--secondary);">
+            <h4 style="color: var(--primary); margin-bottom: 0.75rem;">📚 Formação Acadêmica e Conhecimentos Aplicados</h4>
+            <p style="margin-bottom: 1rem; font-size: 0.95rem; color: var(--text);">
+                <strong>Formação em Direito e Administração</strong> — Universidade Mogi das Cruzes (cursado)<br>
+                <span style="font-size: 0.9rem; color: #666;">4 semestres em Direito • 3 semestres em Administração</span>
+            </p>
+            <p style="font-size: 0.95rem; line-height: 1.7;">
+                <strong>Conhecimentos aplicados na carreira:</strong> Legislação trabalhista e contratual (CLT), gestão empresarial, 
+                análise de riscos jurídicos, elaboração e interpretação de contratos, negociação estratégica, 
+                compliance e governança corporativa. Base sólida para gestão de pessoas, processos e 
+                relacionamento com clientes corporativos.
+            </p>
+        </div>
+    </section>
+
+    <section id="metodologia" class="container">
+        <h2>Metodologia de Trabalho</h2>
+        <p style="margin-bottom: 1rem;">Framework estruturado para gestão operacional de excelência:</p>
+
+        <div class="methodology-steps">
+            <div class="step">
+                <div class="step-number">1</div>
+                <h4>Diagnóstico</h4>
+                <p>Análise de processos, identificação de gaps e levantamento de expectativas</p>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <h4>Planejamento</h4>
+                <p>Definição de SLAs, KPIs e cronograma de implementação</p>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <h4>Implementação</h4>
+                <p>Padronização, treinamento e sistemas de controle CLT</p>
+            </div>
+            <div class="step">
+                <div class="step-number">4</div>
+                <h4>Monitoramento</h4>
+                <p>Relatórios gerenciais, feedback e otimização contínua</p>
+            </div>
+        </div>
+
+        <div class="diff-grid" style="margin-top: 2rem;">
+            <div class="diff-item">
+                <div class="diff-icon">🔹</div>
+                <div class="diff-content">
+                    <h4>Visão 360° do Negócio</h4>
+                    <p>Experiência em diretoria (estratégia/P&L) e operação (execução/campo)</p>
+                </div>
+            </div>
+            <div class="diff-item">
+                <div class="diff-icon">🔹</div>
+                <div class="diff-content">
+                    <h4>Base Jurídica Aplicada</h4>
+                    <p>Conhecimento em CLT, contratos e compliance para gestão segura</p>
+                </div>
+            </div>
+            <div class="diff-item">
+                <div class="diff-icon">🔹</div>
+                <div class="diff-content">
+                    <h4>Multidisciplinaridade Real</h4>
+                    <p>Domínio técnico de todas as verticais de facilities</p>
+                </div>
+            </div>
+            <div class="diff-item">
+                <div class="diff-icon">🔹</div>
+                <div class="diff-content">
+                    <h4>Relacionamento C-Level</h4>
+                    <p>Habilidade comprovada de construir parcerias com poder de decisão</p>
+                </div>
+            </div>
+            <div class="diff-item">
+                <div class="diff-icon">🔹</div>
+                <div class="diff-content">
+                    <h4>Mobilidade Nacional</h4>
+                    <p>Disponibilidade para gestão regional em SP e outros estados</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contato" class="cta-section">
+        <div class="container">
+            <h2>Vamos Conversar?</h2>
+            <p style="font-size: 1.1rem; max-width: 600px; margin: 0 auto; opacity: 0.9;">
+                Disponível para oportunidades de Gestão Operacional, Coordenação Regional ou Diretoria em Facilities e Serviços Terceirizados. <strong>Aberto a viagens em outros estados.</strong>
+            </p>
+            <a href="https://wa.me/5511952341021" class="cta-button" target="_blank">
+                📱 Falar no WhatsApp
+            </a>
+            <p style="margin-top: 1.5rem; font-size: 0.9rem; opacity: 0.8;">
+                📍 São Paulo, SP (Freguesia do Ó) | 🚗 Disponível para deslocamentos | ✈️ Viagens para outros estados
+            </p>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Marcos Pereira da Cruz. Todos os direitos reservados.</p>
+            <p style="margin-top: 0.5rem; opacity: 0.8;">Portfólio profissional • Gestão Operacional & Facilities</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll for navigation links
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Highlight active section in navigation
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('nav a');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= (sectionTop - 100)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.style.color = '';
+                if (link.getAttribute('href') === '#' + current) {
+                    link.style.color = 'var(--accent)';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
